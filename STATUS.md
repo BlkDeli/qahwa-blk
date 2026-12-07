@@ -13,12 +13,14 @@ Live at https://del.blk.jo. Order links are loaded from the Supabase `public.lin
 - Look: pure black background, chrome (silver gradient) accents instead of gold, logo shown as white frame only.
 - Branches are embedded in the page, not fetched from the map, so the nearest-branch feature works instantly; re-export the map KML and update BRANCHES when branches change.
 - Keep the fallback hrefs in index.html in sync with the database when links change for good.
+- Tracking uses the same GA4 (G-881PCEW1ZS) and Meta Pixel (1017851120784038) as blk.jo, with the same event names: order tiles fire `click_delivery_whatsapp` (param `platform`), branch and map links fire `get_directions` / Pixel FindLocation. Filter GA4 by hostname del.blk.jo to separate the two sites. Supabase `clicks` logging stays as the source of truth.
 
 ## Next steps
 1. Optional: replace name-search links with exact Google listing links per branch (clusters like University St. show a short results list).
 2. Refresh the BRANCHES array if the Google My Map changes (Autostrad Zarqa has no coordinates on the map).
 
 ## Log
+- 2026-12-07: Added GA4 + Meta Pixel (copied from blk.jo), order and directions click events, absolute og:image + og:url.
 - 2026-11-18: Rewrote all Arabic copy from formal Arabic into Jordanian dialect to match BLK's voice. Tagline uses فريش (owner's word) instead of طازة.
 - 2026-10-28: Arabic default + English switch (RTL, translated UI, remembered choice).
 - 2026-10-21: Branch buttons now open the Google listing (hours) via name search at the branch coordinates, not a dropped pin.
